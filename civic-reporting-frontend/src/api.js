@@ -1,7 +1,8 @@
 import axios from "axios";
 
-// The live, public URL of your deployed backend on Render
-const API_URL = "https://sih-2025-tt7g.onrender.com";
+// The live, public URL of your deployed backend is now read from an environment variable.
+// This makes your code more secure and portable.
+const API_URL = import.meta.env.VITE_API_URL;
 
 // Create a pre-configured instance of axios
 const api = axios.create({
