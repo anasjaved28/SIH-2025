@@ -42,42 +42,34 @@ function AdminDashboard() {
     }
   };
 
-  const containerStyle = { maxWidth: '1400px', margin: '2rem auto', padding: '0 1rem' };
-  const tableStyle = { width: '100%', borderCollapse: 'collapse', background: '#fff' };
-  const thStyle = { padding: '1rem', borderBottom: '2px solid #ddd', textAlign: 'left', background: '#f8f9fa' };
-  const tdStyle = { padding: '1rem', borderBottom: '1px solid #ddd', verticalAlign: 'middle' };
-  const selectStyle = { padding: '0.5rem', borderRadius: '4px' };
-  const deleteButtonStyle = { padding: '0.5rem 1rem', background: '#dc3545', color: 'white', border: 'none', borderRadius: '5px', cursor: 'pointer' };
-
-  if (loading) return <p style={{ textAlign: 'center', marginTop: '2rem' }}>Loading dashboard...</p>;
-  if (error) return <p style={{ color: 'red', textAlign: 'center', marginTop: '2rem' }}>{error}</p>;
+  if (loading) return <p className="loading">Loading dashboard...</p>;
+  if (error) return <p className="error">{error}</p>;
 
   return (
-    <div style={containerStyle}>
-      <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>Admin Dashboard</h1>
-      <table style={tableStyle}>
+    <div className="admin-container">
+      <h1 className="dashboard-title">Admin Dashboard</h1>
+      <table className="dashboard-table">
         <thead>
           <tr>
-            <th style={thStyle}>Title</th>
-            <th style={thStyle}>Reported By</th>
-            {/* --- NEW COLUMN ADDED HERE --- */}
-            <th style={thStyle}>Location</th>
-            <th style={thStyle}>Status</th>
-            <th style={thStyle}>Actions</th>
+            <th className="table-header">Title</th>
+            <th className="table-header">Reported By</th>
+            <th className="table-header">Location</th>
+            <th className="table-header">Status</th>
+            <th className="table-header">Actions</th>
           </tr>
         </thead>
         <tbody>
           {issues.map(issue => (
-            <tr key={issue._id}>
-              <td style={tdStyle}>{issue.title}</td>
-              <td style={tdStyle}>{issue.user ? issue.user.name : 'N/A'}</td>
-              {/* --- NEW TABLE CELL ADDED HERE --- */}
-              <td style={tdStyle}>
+            <tr key={issue._id} className="table-row">
+              <td className="table-cell">{issue.title}</td>
+              <td className="table-cell">{issue.user ? issue.user.name : 'N/A'}</td>
+              <td className="table-cell">
                 {issue.location && issue.location.coordinates ? (
                   <a 
                     href={`https://www.google.com/maps?q=${issue.location.coordinates[1]},${issue.location.coordinates[0]}`}
                     target="_blank" 
                     rel="noopener noreferrer"
+                    className="map-link"
                   >
                     View on Map
                   </a>
@@ -85,19 +77,19 @@ function AdminDashboard() {
                   'No location'
                 )}
               </td>
-              <td style={tdStyle}>
+              <td className="table-cell">
                 <select 
                   value={issue.status} 
                   onChange={(e) => handleStatusChange(issue._id, e.target.value)}
-                  style={selectStyle}
+                  className="status-select"
                 >
                   <option value="pending">Pending</option>
                   <option value="in-progress">In Progress</option>
                   <option value="resolved">Resolved</option>
                 </select>
               </td>
-              <td style={tdStyle}>
-                <button onClick={() => handleDelete(issue._id)} style={deleteButtonStyle}>
+              <td className="table-cell">
+                <button onClick={() => handleDelete(issue._id)} className="delete-btn">
                   Delete
                 </button>
               </td>

@@ -1,40 +1,38 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext'; // Import the custom hook
+import { useAuth } from '../context/AuthContext';
 
 function Navbar() {
-  const { isLoggedIn, isAdmin, logout } = useAuth(); // Get state and functions from context
+  const { isLoggedIn, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    logout(); // Use the context logout function
+    logout();
     navigate('/login');
   };
 
-  // No changes to styles needed...
-  const navStyle = { /* ... */ };
-  const linkStyle = { /* ... */ };
-  const brandStyle = { /* ... */ };
-  const buttonStyle = { /* ... */ };
-
   return (
-    <nav style={navStyle}>
-      <Link to="/issues" style={brandStyle}>CivicReport</Link>
-      <div>
-        <Link to="/issues" style={linkStyle}>All Issues</Link>
-        {isLoggedIn && !isAdmin && <Link to="/report-issue" style={linkStyle}>Report Issue</Link>}
-        {isLoggedIn && !isAdmin && <Link to="/my-issues" style={linkStyle}>My Issues</Link>}
-        {isLoggedIn && isAdmin && <Link to="/admin" style={linkStyle}>Admin Dashboard</Link>}
-      </div>
-      <div>
-        {isLoggedIn ? (
-          <button onClick={handleLogout} style={buttonStyle}>Logout</button>
-        ) : (
-          <>
-            <Link to="/login" style={linkStyle}>Login</Link>
-            <Link to="/register" style={linkStyle}>Register</Link>
-          </>
-        )}
+    <nav className="navbar">
+      <div className="navbar-container">
+        <Link to="/issues" className="navbar-brand">CivicReport</Link>
+        
+        <div className="navbar-links">
+          <Link to="/issues">All Issues</Link>
+          {isLoggedIn && !isAdmin && <Link to="/report-issue">Report Issue</Link>}
+          {isLoggedIn && !isAdmin && <Link to="/my-issues">My Issues</Link>}
+          {isLoggedIn && isAdmin && <Link to="/admin">Admin Dashboard</Link>}
+        </div>
+        
+        <div className="navbar-auth">
+          {isLoggedIn ? (
+            <button onClick={handleLogout} className="btn btn-danger">Logout</button>
+          ) : (
+            <>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );

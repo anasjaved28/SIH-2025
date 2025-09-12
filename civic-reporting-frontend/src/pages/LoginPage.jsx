@@ -1,4 +1,4 @@
-import React, { useState } from 'react'; // FIX: 'useState' must be inside curly braces {}
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
 import { useAuth } from '../context/AuthContext';
@@ -20,39 +20,9 @@ function LoginPage() {
       setError('Login failed. Please check your credentials.');
     }
   };
-
-  // --- STYLES (No changes needed here) ---
-  const formContainerStyle = { 
-    maxWidth: '400px', 
-    margin: '5rem auto', 
-    padding: '2rem', 
-    border: '1px solid #ddd', 
-    borderRadius: '8px', 
-    background: '#fff', 
-    boxShadow: '0 4px 6px rgba(0,0,0,0.1)' 
-  };
-  const inputStyle = { 
-    width: '100%', 
-    padding: '0.75rem', 
-    marginBottom: '1rem', 
-    boxSizing: 'border-box', 
-    borderRadius: '4px', 
-    border: '1px solid #ccc' 
-  };
-  const buttonStyle = { 
-    width: '100%', 
-    padding: '0.75rem', 
-    background: '#007bff', 
-    color: 'white', 
-    border: 'none', 
-    borderRadius: '5px', 
-    cursor: 'pointer',
-    fontSize: '1rem'
-  };
-
-  // --- JSX (No changes needed here) ---
+  
   return (
-    <div style={formContainerStyle}>
+    <div className="form-container">
       <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Login</h2>
       <form onSubmit={handleLogin}>
         <label htmlFor="email">Email</label>
@@ -62,7 +32,7 @@ function LoginPage() {
           value={email} 
           onChange={(e) => setEmail(e.target.value)} 
           required 
-          style={inputStyle} 
+          className="form-input" 
         />
         <label htmlFor="password">Password</label>
         <input 
@@ -71,10 +41,10 @@ function LoginPage() {
           value={password} 
           onChange={(e) => setPassword(e.target.value)} 
           required 
-          style={inputStyle} 
+          className="form-input" 
         />
         {error && <p style={{ color: 'red', textAlign: 'center' }}>{error}</p>}
-        <button type="submit" style={buttonStyle}>Login</button>
+        <button type="submit" className="btn btn-primary">Login</button>
       </form>
       <p style={{ marginTop: '1rem', textAlign: 'center' }}>
         Don't have an account? <Link to="/register">Register here</Link>
