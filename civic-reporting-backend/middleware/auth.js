@@ -25,13 +25,19 @@ exports.protect = async (req, res, next) => {
     // Attach user to the request object
     req.user = await User.findById(decoded.id);
 
+    // --- FIX: Add a check to ensure the user still exists in the database ---
+    if (!req.user) {
+        return res.status(401).json({ success: false, msg: 'User not found, not authorized' });
+    }
+    // --- END FIX ---
+
     next(); // Proceed to the next function in the chain
   } catch (err) {
     return res.status(401).json({ success: false, msg: 'Not authorized to access this route' });
   }
 };
 
-// Grant access to specific roles
+// Grant access to specific roles (UNCHANGED)
 exports.authorize = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {

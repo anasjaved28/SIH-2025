@@ -6,22 +6,26 @@ const {
   getIssueById, 
   updateIssueStatus, 
   getMyIssues, 
-  deleteIssue // Import deleteIssue
+  deleteIssue
 } = require('../controllers/issueController');
-const { protect, authorize } = require('../middleware/auth');
+const { protect } = require('../middleware/auth'); // No longer need authorize here
 const upload = require('../middleware/upload');
 
+// Get issues for the currently logged-in user
 router.route('/myissues').get(protect, getMyIssues);
 
+// Get all issues (public) or create a new one (protected)
 router
   .route('/')
   .get(getAllIssues)
   .post(protect, upload, createIssue);
 
+// Get, update, or delete a specific issue
 router
   .route('/:id')
   .get(getIssueById)
-  .put(protect, authorize('admin'), updateIssueStatus)
-  .delete(protect, authorize('admin'), deleteIssue); // Add delete method
+  // FIX: Protect the route, but let the controller handle role-specific logic
+  .put(protect, updateIssueStatus)
+  .delete(protect, deleteIssue);
 
 module.exports = router;
