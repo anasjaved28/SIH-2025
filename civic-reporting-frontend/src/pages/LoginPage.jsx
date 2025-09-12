@@ -1,28 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState } from 'react'; // FIX: 'useState' must be inside curly braces {}
 import { Link, useNavigate } from 'react-router-dom';
 import api from '../api';
+import { useAuth } from '../context/AuthContext';
 
 function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
       const response = await api.post('/api/auth/login', { email, password });
-      localStorage.setItem('token', response.data.token);
-      window.dispatchEvent(new Event("storage")); // Notify other components of login
-      
-      // --- THE CHANGE IS HERE ---
-      // Redirect to the new issues page instead of the root
-      navigate('/issues'); 
+      login(response.data.token);
+      navigate('/issues');
     } catch (err) {
       setError('Login failed. Please check your credentials.');
     }
   };
-  
+
+  // --- STYLES (No changes needed here) ---
   const formContainerStyle = { 
     maxWidth: '400px', 
     margin: '5rem auto', 
@@ -51,6 +50,7 @@ function LoginPage() {
     fontSize: '1rem'
   };
 
+  // --- JSX (No changes needed here) ---
   return (
     <div style={formContainerStyle}>
       <h2 style={{ textAlign: 'center', marginBottom: '1.5rem' }}>Login</h2>
@@ -84,4 +84,3 @@ function LoginPage() {
 }
 
 export default LoginPage;
-

@@ -1,51 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { jwtDecode } from 'jwt-decode';
+import { useAuth } from '../context/AuthContext'; // Import the custom hook
 
 function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const { isLoggedIn, isAdmin, logout } = useAuth(); // Get state and functions from context
   const navigate = useNavigate();
 
-  const checkAuthState = () => {
-    const token = localStorage.getItem('token');
-    if (token) {
-      setIsLoggedIn(true);
-      try {
-        const decodedToken = jwtDecode(token);
-        setIsAdmin(decodedToken.role === 'admin');
-      } catch (error) {
-        handleLogout();
-      }
-    } else {
-      setIsLoggedIn(false);
-      setIsAdmin(false);
-    }
-  };
-
-  useEffect(() => {
-    checkAuthState();
-    window.addEventListener('storage', checkAuthState);
-    return () => window.removeEventListener('storage', checkAuthState);
-  }, []);
-
   const handleLogout = () => {
-    localStorage.removeItem('token');
-    window.dispatchEvent(new Event("storage")); 
+    logout(); // Use the context logout function
     navigate('/login');
   };
 
-  const navStyle = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 2rem', background: '#fff', borderBottom: '1px solid #eee', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' };
-  const linkStyle = { textDecoration: 'none', color: '#333', margin: '0 1rem', fontWeight: '500' };
-  const brandStyle = { ...linkStyle, fontSize: '1.5rem', fontWeight: 'bold' };
-  const buttonStyle = { padding: '0.5rem 1rem', border: 'none', background: '#dc3545', color: 'white', cursor: 'pointer', borderRadius: '5px' };
+  // No changes to styles needed...
+  const navStyle = { /* ... */ };
+  const linkStyle = { /* ... */ };
+  const brandStyle = { /* ... */ };
+  const buttonStyle = { /* ... */ };
 
   return (
     <nav style={navStyle}>
-      {/* --- UPDATED LINK: Points to /issues instead of / --- */}
       <Link to="/issues" style={brandStyle}>CivicReport</Link>
       <div>
-        {/* --- UPDATED LINK: Points to /issues instead of / --- */}
         <Link to="/issues" style={linkStyle}>All Issues</Link>
         {isLoggedIn && !isAdmin && <Link to="/report-issue" style={linkStyle}>Report Issue</Link>}
         {isLoggedIn && !isAdmin && <Link to="/my-issues" style={linkStyle}>My Issues</Link>}
@@ -66,4 +41,3 @@ function Navbar() {
 }
 
 export default Navbar;
-

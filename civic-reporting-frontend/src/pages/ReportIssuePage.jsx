@@ -5,13 +5,14 @@ import api from '../api';
 function ReportIssuePage() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  // --- FIX: Add state for category ---
+  const [category, setCategory] = useState('pothole'); // Default to a valid option
   const [image, setImage] = useState(null);
   const [location, setLocation] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  // On component mount, get the user's current location
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -48,10 +49,11 @@ function ReportIssuePage() {
     setLoading(true);
     setError('');
 
-    // We must use FormData because we are sending a file
     const formData = new FormData();
     formData.append('title', title);
     formData.append('description', description);
+    // --- FIX: Add the selected category to the form data ---
+    formData.append('category', category);
     formData.append('latitude', location.latitude);
     formData.append('longitude', location.longitude);
     formData.append('image', image);
@@ -63,7 +65,7 @@ function ReportIssuePage() {
         },
       });
       alert('Issue reported successfully!');
-      navigate('/my-issues'); // Redirect to their list of issues
+      navigate('/my-issues');
     } catch (err) {
       setError('Failed to submit issue. Please try again.');
     } finally {
@@ -88,7 +90,7 @@ function ReportIssuePage() {
     borderRadius: '4px', 
     border: '1px solid #ccc' 
   };
-   const buttonStyle = { 
+  const buttonStyle = { 
     width: '100%', 
     padding: '0.75rem', 
     background: '#007bff', 
@@ -121,6 +123,24 @@ function ReportIssuePage() {
           required 
           style={{ ...inputStyle, minHeight: '100px', resize: 'vertical' }} 
         />
+        
+        {/* --- FIX: Add the category select dropdown to the form --- */}
+        <label htmlFor="category">Category</label>
+        <select
+          id="category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          required
+          style={inputStyle}
+        >
+          <option value="pothole">Pothole</option>
+          <option value="streetlight">Streetlight</option>
+          <option value="trash">Trash</option>
+          <option value="water-logging">Water Logging</option>
+          <option value="other">Other</option>
+        </select>
+        {/* --- END FIX --- */}
+        
         <label htmlFor="image">Upload Photo</label>
         <input 
           id="image"
@@ -145,4 +165,3 @@ function ReportIssuePage() {
 }
 
 export default ReportIssuePage;
-
