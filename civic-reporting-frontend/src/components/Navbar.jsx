@@ -7,7 +7,6 @@ function Navbar() {
   const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
 
-  // Function to check token and update auth state
   const checkAuthState = () => {
     const token = localStorage.getItem('token');
     if (token) {
@@ -16,7 +15,6 @@ function Navbar() {
         const decodedToken = jwtDecode(token);
         setIsAdmin(decodedToken.role === 'admin');
       } catch (error) {
-        // If token is invalid, treat as logged out
         handleLogout();
       }
     } else {
@@ -25,17 +23,14 @@ function Navbar() {
     }
   };
 
-  // Check auth state on initial load
   useEffect(() => {
     checkAuthState();
-    // Listen for storage changes (e.g., login/logout in other tabs)
     window.addEventListener('storage', checkAuthState);
     return () => window.removeEventListener('storage', checkAuthState);
   }, []);
 
   const handleLogout = () => {
     localStorage.removeItem('token');
-    // Manually trigger the storage event to ensure immediate UI update
     window.dispatchEvent(new Event("storage")); 
     navigate('/login');
   };
@@ -47,12 +42,13 @@ function Navbar() {
 
   return (
     <nav style={navStyle}>
-      <Link to="/" style={brandStyle}>CivicReport</Link>
+      {/* --- UPDATED LINK: Points to /issues instead of / --- */}
+      <Link to="/issues" style={brandStyle}>CivicReport</Link>
       <div>
-        <Link to="/" style={linkStyle}>All Issues</Link>
+        {/* --- UPDATED LINK: Points to /issues instead of / --- */}
+        <Link to="/issues" style={linkStyle}>All Issues</Link>
         {isLoggedIn && !isAdmin && <Link to="/report-issue" style={linkStyle}>Report Issue</Link>}
         {isLoggedIn && !isAdmin && <Link to="/my-issues" style={linkStyle}>My Issues</Link>}
-        {/* The Admin link is now conditionally rendered */}
         {isLoggedIn && isAdmin && <Link to="/admin" style={linkStyle}>Admin Dashboard</Link>}
       </div>
       <div>

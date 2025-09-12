@@ -7,12 +7,12 @@ import RegisterPage from './pages/RegisterPage.jsx';
 import AllIssuesPage from './pages/AllIssuesPage.jsx';
 import MyIssuesPage from './pages/MyIssuesPage.jsx';
 import ReportIssuePage from './pages/ReportIssuePage.jsx';
-import AdminDashboard from './pages/AdminDashboard.jsx'; // Import the new admin page
+import AdminDashboard from './pages/AdminDashboard.jsx';
 
 // Import reusable components
 import Navbar from './components/Navbar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
-import AdminRoute from './components/AdminRoute.jsx'; // Import the new admin route protector
+import AdminRoute from './components/AdminRoute.jsx';
 
 function App() {
   return (
@@ -21,37 +21,30 @@ function App() {
       
       <main>
         <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<AllIssuesPage />} />
+          {/* --- THE CHANGES ARE HERE --- */}
+          {/* The root path now defaults to the Register page */}
+          <Route path="/" element={<RegisterPage />} />
+          
+          {/* The "All Issues" page now has its own dedicated route */}
+          <Route path="/issues" element={<AllIssuesPage />} />
+          
           <Route path="/login" element={<LoginPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
-          {/* Protected Citizen Routes */}
+          {/* Protected Routes */}
           <Route 
             path="/my-issues" 
-            element={
-              <ProtectedRoute>
-                <MyIssuesPage />
-              </ProtectedRoute>
-            } 
+            element={<ProtectedRoute><MyIssuesPage /></ProtectedRoute>} 
           />
           <Route 
             path="/report-issue" 
-            element={
-              <ProtectedRoute>
-                <ReportIssuePage />
-              </ProtectedRoute>
-            } 
+            element={<ProtectedRoute><ReportIssuePage /></ProtectedRoute>} 
           />
           
           {/* Protected Admin Route */}
           <Route 
             path="/admin" 
-            element={
-              <AdminRoute>
-                <AdminDashboard />
-              </AdminRoute>
-            } 
+            element={<AdminRoute><AdminDashboard /></AdminRoute>} 
           />
         </Routes>
       </main>

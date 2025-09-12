@@ -13,8 +13,11 @@ function LoginPage() {
     try {
       const response = await api.post('/api/auth/login', { email, password });
       localStorage.setItem('token', response.data.token);
-      window.dispatchEvent(new Event("storage")); // Notify Navbar to update
-      navigate('/'); // Redirect to the homepage after login
+      window.dispatchEvent(new Event("storage")); // Notify other components of login
+      
+      // --- THE CHANGE IS HERE ---
+      // Redirect to the new issues page instead of the root
+      navigate('/issues'); 
     } catch (err) {
       setError('Login failed. Please check your credentials.');
     }
